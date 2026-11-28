@@ -1,40 +1,31 @@
 # Retail Store Performance Analysis
 
-This repository contains a Jupyter notebook focused on analyzing the performance of retail stores using various SQL queries and visualizations. The analysis covers areas such as security incidents, theft, sales impact from boycotts, and employee reporting of empty packages.
+This repository contains a Jupyter notebook focused on analyzing the performance of retail stores using SQL queries and visualizations. The analysis covers security incidents, theft, sales trends around a boycott, and employee reporting of empty packages.
+
+## Quick start
+
+Open the [retail analysis notebook](./Retail-Performance-Analysis-SQL.ipynb) on GitHub to read the SQL alongside the saved result tables and five charts. The notebook preview works without Python or database access.
+
+For a local HTML copy, run this from the repository root in a Python environment with Jupyter nbconvert.
+
+```sh
+python -m nbconvert --to html --template basic Retail-Performance-Analysis-SQL.ipynb
+```
+
+Open `Retail-Performance-Analysis-SQL.html`. The export uses the outputs saved in the notebook. Rerunning the queries requires the original SQLite database at `data/target_packaging.db`, which is unavailable in this repository. The notebook uses Python's `sqlite3`, pandas, NumPy, Matplotlib and the included [visualization helpers](./viz_helpers.py). Its view setup drops and recreates `recent_return_divisions`.
 
 ## Table of Contents
 
 - [Introduction](#introduction)
-- [Installation](#installation)
-- [Usage](#usage)
+- [Quick start](#quick-start)
 - [Queries](#queries)
-- [Stored Procedures](#stored-procedures)
+- [Employee lookup](#employee-lookup)
 - [Views](#views)
 - [Results & Conclusions](#results--conclusions)
 
 ## Introduction
 
 This project aims to analyze the performance of retail stores through SQL queries executed against a database. The analysis includes generating insights on security incidents, theft, sales trends, and employee reports. The project utilizes a Jupyter notebook for running queries and visualizing the results.
-
-## Installation
-
-1. Clone the repository:
-    ```bash
-    git clone https://github.com/danielshort3/target-packaging-analysis-mssql.git
-    cd target-packaging-analysis-mssql
-    ```
-
-2. Install the required packages (make sure you have `pip` and `virtualenv` installed):
-    ```bash
-    pip install pandas numpy matplotlib pyodbc
-    ```
-
-3. Unfortunately, the source database file is not public, so it is unavailable. However, the results from the code are provided in the notebook.
-
-## Usage
-
-1. Open the `MSSQL.ipynb` notebook.
-2. Run the cells sequentially to establish a database connection, execute queries, and generate visualizations.
 
 ## Queries
 
@@ -51,19 +42,16 @@ To determine which states have the highest average recorded daily theft.
 ### 3. Has the recent boycott actually affected our store?
 
 #### Objective:
-To assess the impact of a recent boycott campaign on our stores by comparing sales data before and after the boycott started.
+To compare recorded sales before and after the boycott started. The comparison describes sales trends and cannot isolate the effect of the boycott.
 
 ### 4. Which employees have reported the most empty packages in the current month?
 
 #### Objective:
 To identify the employees who have reported the most empty packages in the current month.
 
-## Stored Procedures
+## Employee lookup
 
-### Create a stored procedure to pull specific employee information
-
-#### Objective:
-To simplify the process of pulling comprehensive information about employees, including their employment history, roles, and current projects.
+The notebook's **Stored Procedures** section implements a Python helper, `get_employee_details`, that binds an employee ID to a SQLite query.
 
 ## Views
 
@@ -74,10 +62,12 @@ To provide an easy way to see the categories of items that are most frequently r
 
 ## Results & Conclusions
 
+The inventory-loss and theft-reporting measures on my portfolio describe outcomes from my workplace. [Retail portfolio case study](https://www.danielshort.me/portfolio/retailStore)
+
 ### Key Findings:
 - **Security Incidents Across Store Formats:** StoreFormat_47 exhibited the highest average security incidents per store.
 - **States with Highest Theft:** The states with the most alarming rates of average recorded daily theft are State_38, State_03, and State_20.
-- **Impact of Recent Boycott on Sales:** Sales have been in decline year-over-year, with a sharp decline in 2023.
+- **Sales Around the Boycott:** Sales have been in decline year-over-year, with a sharp decline in 2023.
 - **Employee Reporting of Empty Packages:** Employees 231, 098, and 196 have reported the highest number of empty packages for the current month.
 
 ### Recommendations:
