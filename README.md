@@ -64,14 +64,20 @@ To provide an easy way to see the categories of items that are most frequently r
 
 The inventory-loss and theft-reporting measures on my portfolio describe outcomes from my workplace. [Retail portfolio case study](https://www.danielshort.me/portfolio/retailStore)
 
-### Key Findings:
-- **Security Incidents Across Store Formats:** StoreFormat_47 exhibited the highest average security incidents per store.
-- **States with Highest Theft:** The states with the most alarming rates of average recorded daily theft are State_38, State_03, and State_20.
-- **Sales Around the Boycott:** Sales have been in decline year-over-year, with a sharp decline in 2023.
-- **Employee Reporting of Empty Packages:** Employees 231, 098, and 196 have reported the highest number of empty packages for the current month.
+### How to interpret the evidence
 
-### Recommendations:
-- **Allocate More Security Resources:** Given the high rate of security incidents at StoreFormat_47 locations.
-- **Targeted Loss Prevention:** Focus more on States 38, 03, and 20 for loss prevention initiatives.
-- **Investigate the Impact of Boycotts:** Conduct a thorough analysis of customer sentiment and public relations effectiveness.
-- **Investigate Employee Reports:** Recognize the vigilance of high-reporting employees and understand whether their sections are more prone to theft or loss.
+The dashboard ranks locations using recorded incidents and documented theft
+value. Their leaders differ, which changes the first store a reviewer should
+visit. Counts depend on reporting coverage. A high dollar total may reflect a
+few large incidents. Sales from a single store cannot normalize a chain-wide
+ranking. I would check matching time periods, store exposure and missing values
+before comparing rates or allocating resources.
+
+Run [the standalone SQL example](ranking_example.sql) with SQLite 3.25 or
+newer. Five fictional rows show why the count and value rankings reverse.
+A missing amount stays unknown and the report shows how many amounts were
+documented. The historical notebook uses separate underlying data.
+
+The original before-and-after sales charts cannot isolate a boycott effect.
+Employee reporting frequency also reflects assignment and opportunity.
+Neither measure establishes cause or individual performance.
